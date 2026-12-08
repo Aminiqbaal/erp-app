@@ -6,10 +6,11 @@ import (
 )
 
 type Config struct {
-	Port            string
-	ProjectID       string
-	CredentialsFile string
-	AllowedOrigins  []string
+	Port               string
+	ProjectID          string
+	CredentialsFile    string
+	ServiceAccountJSON string
+	AllowedOrigins     []string
 }
 
 func Load() Config {
@@ -20,10 +21,11 @@ func Load() Config {
 		}
 	}
 	return Config{
-		Port:            getenv("PORT", "8080"),
-		ProjectID:       getenv("FIREBASE_PROJECT_ID", "db-erp-45207"),
-		CredentialsFile: os.Getenv("GOOGLE_APPLICATION_CREDENTIALS"),
-		AllowedOrigins:  origins,
+		Port:               getenv("PORT", "8080"),
+		ProjectID:          getenv("FIREBASE_PROJECT_ID", "db-erp-45207"),
+		CredentialsFile:    os.Getenv("GOOGLE_APPLICATION_CREDENTIALS"),
+		ServiceAccountJSON: os.Getenv("FIREBASE_SERVICE_ACCOUNT"),
+		AllowedOrigins:     origins,
 	}
 }
 
