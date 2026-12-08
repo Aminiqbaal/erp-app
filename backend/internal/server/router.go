@@ -2,6 +2,7 @@ package server
 
 import (
 	"net/http"
+	"os"
 
 	"erp-backend/internal/config"
 	"erp-backend/internal/firebase"
@@ -12,7 +13,9 @@ import (
 
 func New(cfg config.Config, fb *firebase.Clients) http.Handler {
 	h := &handlers.Handler{Auth: fb.Auth, FS: fb.Firestore}
-	h.StartScheduler() // laporan terjadwal (Reporting & BI)
+	if os.Getenv("VERCEL") == "" {
+		h.StartScheduler() // laporan terjadwal (Reporting & BI)
+	}
 	a := &middleware.Authenticator{Auth: fb.Auth, FS: fb.Firestore}
 
 	// Route yang butuh login (Firebase ID token).
@@ -64,7 +67,9 @@ func New(cfg config.Config, fb *firebase.Clients) http.Handler {
 
 	// Master customer & Sales Order.
 	sdRead := can(append(append(append([]string{}, handlers.SdMenus...), handlers.CrmMenus...), handlers.PmMenus...)...) // CRM juga membaca customer & kebijakan
-	mgrUp := func(next http.HandlerFunc) http.HandlerFunc { return middleware.RequireRoles(next, models.RoleManager, models.RoleAdmin, models.RoleSuperAdmin) }
+	mgrUp := func(next http.HandlerFunc) http.HandlerFunc {
+		return middleware.RequireRoles(next, models.RoleManager, models.RoleAdmin, models.RoleSuperAdmin)
+	}
 
 	// 4.1 Customer Management.
 	api.HandleFunc("GET /api/customers", sdRead(h.ListCustomers))

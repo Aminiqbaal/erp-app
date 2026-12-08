@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"log"
 	"net/http"
@@ -19,15 +20,26 @@ func main() {
 	cfg := config.Load()
 	ctx := context.Background()
 
+	var handler http.Handler
 	fb, err := firebase.New(ctx, cfg)
 	if err != nil {
-		log.Fatalf("firebase: %v", err)
+		log.Printf("ERROR firebase init: %v", err)
+		handler = http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			w.Header().Set("Content-Type", "application/json")
+			w.WriteHeader(http.StatusInternalServerError)
+			_ = json.NewEncoder(w).Encode(map[string]string{
+				"error":  "firebase_init_failed",
+				"detail": err.Error(),
+			})
+		})
+	} else {
+		defer fb.Close()
+		handler = server.New(cfg, fb)
 	}
-	defer fb.Close()
 
 	srv := &http.Server{
 		Addr:              ":" + cfg.Port,
-		Handler:           server.New(cfg, fb),
+		Handler:           handler,
 		ReadHeaderTimeout: 10 * time.Second,
 		ReadTimeout:       30 * time.Second,
 		WriteTimeout:      60 * time.Second,
@@ -37,7 +49,7 @@ func main() {
 	go func() {
 		log.Printf("ERP backend listen di :%s (project %s)", cfg.Port, cfg.ProjectID)
 		if err := srv.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
-			log.Fatalf("server: %v", err)
+			log.Printf("ERROR server: %v", err)
 		}
 	}()
 
