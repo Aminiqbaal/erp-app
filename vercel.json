@@ -8,14 +8,7 @@
     "backend": {
       "root": "backend",
       "runtime": "go",
-      "bindings": [
-        {
-          "type": "service",
-          "service": "app",
-          "format": "url",
-          "env": "APP_URL"
-        }
-      ]
+      "entrypoint": "main.go"
     }
   },
   "rewrites": [
