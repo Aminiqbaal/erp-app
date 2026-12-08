@@ -8,7 +8,7 @@
     "backend": {
       "root": "backend",
       "runtime": "go",
-      "entrypoint": "main.go"
+      "entrypoint": "cmd/server/main.go"
     }
   },
   "rewrites": [
