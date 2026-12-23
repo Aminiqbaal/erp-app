@@ -1,3 +1,4 @@
+import MinimizedTaskbar from './MinimizedTaskbar';
 import React, { useState, useEffect } from 'react';
 import { signOut } from 'firebase/auth';
 import { auth } from '../firebase';
@@ -837,40 +838,15 @@ export default function Dashboard() {
         alignItems: 'center', 
         padding: '0 15px', 
         gap: '10px',
-        zIndex: 1000 
+        zIndex: 1000,
+        minWidth: 0,
+        overflow: 'hidden'
       }}>
-        <div style={{ fontSize: '11px', color: '#888', marginRight: '10px', textTransform: 'uppercase', fontWeight: 'bold' }}>
+        <div style={{ fontSize: '11px', color: '#888', marginRight: '10px', textTransform: 'uppercase', fontWeight: 'bold', flexShrink: 0, whiteSpace: 'nowrap' }}>
           System Taskbar:
         </div>
 
-        {minimizedTabs.length === 0 ? (
-          <span style={{ fontSize: '12px', color: '#555' }}>Tidak ada aplikasi minimised</span>
-        ) : (
-          minimizedTabs.map((tab) => (
-            <button
-              key={tab.id}
-              onClick={() => restoreFromFooter(tab.id)}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '8px',
-                padding: '4px 12px',
-                background: '#2b2b40',
-                color: '#ffffff',
-                border: '1px solid #3f3f5f',
-                borderRadius: '4px',
-                cursor: 'pointer',
-                fontSize: '12px',
-                transition: 'all 0.2s'
-              }}
-              onMouseEnter={(e) => e.target.style.background = '#383854'}
-              onMouseLeave={(e) => e.target.style.background = '#2b2b40'}
-            >
-              <span>{tab.title}</span>
-              <span style={{ fontSize: '10px', color: '#4caf50' }}>▲ Restore</span>
-            </button>
-          ))
-        )}
+        <MinimizedTaskbar tabs={minimizedTabs} onRestore={restoreFromFooter} />
       </div>
 
     </div>
