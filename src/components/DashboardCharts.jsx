@@ -148,13 +148,26 @@ export default function DashboardCharts({ menus = [], active }) {
   };
 
   return (
-    <div style={{ marginTop: '20px' }} data-testid="dashboard-charts">
-      <div style={{ display: 'flex', alignItems: 'center', marginBottom: '12px' }}>
-        <h3 style={{ margin: 0, color: '#333' }}>Ringkasan</h3>
-        <button onClick={load} disabled={loading} style={{ marginLeft: 'auto', padding: '5px 10px', fontSize: '12px', cursor: 'pointer', border: '1px solid #ccc', background: '#fff', borderRadius: '4px' }}>
-          {loading ? 'Memuat...' : '🔄 Muat ulang'}
-        </button>
-      </div>
+<div style={{ marginTop: '20px' }} data-testid="dashboard-charts">
+  <div style={{ display: 'flex', alignItems: 'center', marginBottom: '12px' }}>
+    <h3 style={{ margin: 0, color: '#000000' }}>Ringkasan</h3>
+    <button
+      onClick={load}
+      disabled={loading}
+      style={{
+        marginLeft: 'auto',
+        padding: '5px 10px',
+        fontSize: '12px',
+        color: '#000000',
+        cursor: 'pointer',
+        border: '1px solid #ccc',
+        background: '#0000',
+        borderRadius: '4px',
+      }}
+    >
+      {loading ? 'Memuat...' : '🔄 Muat ulang'}
+    </button>
+  </div>
 
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px', marginBottom: '14px' }}>
         {canSO && <Stat label="Penjualan bulan ini (SO)" value={rupiahFull(soNow?.value)} sub={`${soNow?.count || 0} Sales Order`} color="#d32f2f" />}

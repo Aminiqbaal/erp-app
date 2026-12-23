@@ -47,7 +47,7 @@ export default function Login({ onLoginSuccess }) {
   return (
     <div style={styles.container}>
       <form onSubmit={handleSubmit} style={styles.form}>
-        <h2>{isRegistering ? 'Form Pendaftaran User' : 'Login ERP System'}</h2>
+        <h2 style={{ color: '#000000' }}>{isRegistering ? 'Form Pendaftaran User' : 'Login SIntara ERP'}</h2>
         {error && <p style={styles.error}>{error}</p>}
         {notice && <p style={styles.notice} data-testid="register-notice">{notice}</p>}
 
@@ -65,28 +65,26 @@ export default function Login({ onLoginSuccess }) {
         )}
 
         <div style={styles.inputGroup}>
-          <label>Email:</label>
+          <label style={{ color: '#000000' }}>Email:</label>
           <input
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
-            style={styles.input}
+            style={{ ...styles.input, color: '#000000' }}
           />
         </div>
 
         <div style={styles.inputGroup}>
-          <label>Password:</label>
+          <label style={{ color: '#000000' }}>Password:</label>
           <input
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
-            style={styles.input}
+            style={{ ...styles.input, color: '#000000' }}
           />
         </div>
-
-
         <button type="submit" disabled={loading} style={styles.button}>
           {loading ? 'Memproses...' : (isRegistering ? 'Daftar' : 'Login')}
         </button>

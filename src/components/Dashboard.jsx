@@ -355,7 +355,7 @@ export default function Dashboard() {
               {getGreeting()}! {currentUser ? currentUser.email : ''}
             </p>
             <h1 style={{ fontSize: '32px', color: '#d32f2f', margin: '0 0 12px 0' }}>
-              Welcome to ERP System
+              Welcome to SIntara ERP
             </h1>
             <p style={{ color: '#888', fontSize: '16px' }}>
               Pilih menu di sebelah kiri atau klik item di footer untuk mengaktifkan kembali jendela.
@@ -574,7 +574,7 @@ export default function Dashboard() {
           <div style={{ width: '260px', background: '#ffffff', borderRight: '1px solid #e0e0e0', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
             <div style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0 }}>
               <div style={{ padding: '20px', fontSize: '20px', fontWeight: 'bold', color: '#d32f2f', borderBottom: '1px solid #e0e0e0', flexShrink: 0 }}>
-                ERP SYSTEM
+                SIntara ERP
               </div>
 
               <ul data-testid="sidebar-menu" style={{ listStyle: 'none', padding: '10px 0', margin: 0, flex: 1, minHeight: 0, overflowY: 'auto' }}>
